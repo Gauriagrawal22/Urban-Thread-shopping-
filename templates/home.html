@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Urban Thread{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center; padding: 5rem 2rem;">
+  <h1 style="font-size: 3rem; margin-bottom: 1rem;">Style Redefined for Men & Girls</h1>
+  <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">
+    Explore our premium denim collections, classic cotton shirts, and trendy apparel designed for comfort and everyday wear.
+  </p>
+  <a href="{% url 'shop' %}" class="btn">Explore Shop</a>
+</div>
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop - Urban Thread{% endblock %}
+
+{% block extra_css %}
+<style>
+  .shop-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+  .shop-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  
+  .product-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    border-color: rgba(99, 102, 241, 0.4);
+  }
+  
+  .product-image-container {
+    height: 320px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background: rgba(0, 0, 0, 0.2);
+  }
+  
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .product-card:hover .product-image {
+    transform: scale(1.06);
+  }
+  
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--card-border);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-color);
+  }
+  
+  .product-info {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+  }
+  
+  .product-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  
+  .product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 0.8rem;
+  }
+  
+  .product-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  
+  .add-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="shop-header">
+  <h2>New Arrivals</h2>
+  <p style="color: var(--text-muted);">Explore our latest denim jeans and casual shirts curated for Men & Girls.</p>
+</div>
+
+<div class="grid">
+  <!-- 1. Men's Jeans -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="product-badge">Men • Jeans</span>
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Men Slim Fit Denim Jeans" class="product-image">
+    </div>
+    <div class="product-info">
+      <div class="product-title">Slim Fit Indigo Denim Jeans</div>
+      <p class="product-desc">Classic 5-pocket stretch denim crafted for all-day flexibility and modern style.</p>
+      <div class="product-bottom">
+        <div class="product-price">$59.99</div>
+        <button class="btn add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Men's Shirt -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="product-badge">Men • Shirt</span>
+      <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" alt="Men Oxford Cotton Shirt" class="product-image">
+    </div>
+    <div class="product-info">
+      <div class="product-title">Casual Cotton Oxford Shirt</div>
+      <p class="product-desc">Breathable 100% premium cotton button-down shirt suitable for work or weekend wear.</p>
+      <div class="product-bottom">
+        <div class="product-price">$45.00</div>
+        <button class="btn add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Girls' Jeans -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="product-badge">Girls • Jeans</span>
+      <img src="https://images.unsplash.com/photo-1582552938357-32b906df40cb?auto=format&fit=crop&w=800&q=80" alt="Girls High-Waisted Straight Jeans" class="product-image">
+    </div>
+    <div class="product-info">
+      <div class="product-title">High-Waisted Straight Jeans</div>
+      <p class="product-desc">Vintage-inspired light wash denim with a relaxed straight-leg cut.</p>
+      <div class="product-bottom">
+        <div class="product-price">$54.99</div>
+        <button class="btn add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Girls' Shirt -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="product-badge">Girls • Shirt</span>
+      <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=80" alt="Girls Relaxed Linen Shirt" class="product-image">
+    </div>
+    <div class="product-info">
+      <div class="product-title">Relaxed Linen Blend Shirt</div>
+      <p class="product-desc">Lightweight oversized casual shirt designed for comfort and effortless layering.</p>
+      <div class="product-bottom">
+        <div class="product-price">$39.99</div>
+        <button class="btn add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
